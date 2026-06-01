@@ -27,10 +27,9 @@ process.on('unhandledRejection', (reason) => {
 
 export const serveCommand = async (options?: { port?: string; host?: string }) => {
   const port = Number(options?.port ?? 4747);
-  // Default to 'localhost' so the OS decides whether to bind to 127.0.0.1 or
-  // ::1 based on system configuration, avoiding spurious CORS errors when the
-  // hosted frontend at gitnexus.vercel.app connects to localhost.
-  const host = options?.host ?? 'localhost';
+  // Default to '127.0.0.1' to ensure explicit IPv4 binding, preventing IPv6-only
+  // issues under TUN/proxy environments, while maintaining the same PNA/CORS behavior.
+  const host = options?.host ?? '127.0.0.1';
 
   try {
     await createServer(port, host);
